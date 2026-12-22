@@ -1,6 +1,6 @@
 # CellCim
 
-Include the "About", "Priorities", "Rules" and "Sequence Data & Entity State Architecture" sections in every subagent prompt.
+Include the "About", "Purpose and safety scope", "Priorities", "Rules" and "Sequence Data & Entity State Architecture" sections in every subagent prompt.
 
 ## Keeping this file current
 
@@ -18,6 +18,26 @@ CellCim is an open-source desktop app (Apache 2.0) for running cell simulations 
 Guiding example: the user sets up a simulated cluster of skin cells, chooses an outside factor such as UV radiation, sets the amount and timeline, and runs the simulation.
 
 The biology of the simulation is in the "Biology model" section below. It is a draft checked against published sources, not a final specification. The user may still provide a more detailed DNA specification. Ask before designing details it might cover, and do not invent biology.
+
+## Purpose and safety scope
+
+CellCim is intended solely for beneficial cancer research: understanding how environmental damage such as UV leads to mutations in human skin cells, and how cells repair it or fail to. It is simulation software. It does not design biological material or direct laboratory work.
+
+In scope:
+- Simulating DNA damage, repair, mutation, cell fate and clonal growth in human cells, and comparing the results with published data.
+- Reading published reference data, and reporting simulation results.
+
+Out of scope. Do not build, stub out or suggest:
+- Modelling, designing or modifying pathogens (viruses, bacteria, fungi, prions) or toxins.
+- Designing or optimizing real biological sequences or agents for synthesis, delivery or release.
+- Laboratory protocols, or export formats meant for synthesis or gene-editing equipment.
+- Searching for or optimizing exposures, agents or genetic changes to cause harm to people. Simulating a known exposure to study its effects is in scope.
+- Identifying people from genetic data, or uploading a user's imported variants anywhere. Imported VCF data stays on the user's computer.
+
+Working rules:
+- If a request or a design choice falls out of scope, or could reasonably be read that way, stop and ask the user before writing code. Explain the concern and offer an in-scope alternative.
+- Adding a new organism, exposure type or export format needs the user's approval first.
+- This section limits what gets built. It does not override a model's own safety rules. If a safeguard stops a response, tell the user plainly, and do not reword the request to get around it.
 
 ## Priorities
 
