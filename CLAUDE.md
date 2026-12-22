@@ -1,6 +1,6 @@
 # CellCim
 
-Include the "About", "Priorities" and "Rules" sections in every subagent prompt.
+Include the "About", "Priorities", "Rules" and "Sequence Data & Entity State Architecture" sections in every subagent prompt.
 
 ## About
 
@@ -22,6 +22,37 @@ The detailed specification for how DNA is modelled has not been provided yet. As
 - The same inputs and random seed should reproduce the same results.
 - New code needs tests. For simulation code, compare against known biological results where they exist.
 - Before committing Rust changes, run `cargo fmt`, `cargo clippy --all-targets -- -D warnings` and `cargo test`.
+
+## Sequence Data & Entity State Architecture
+
+Shared reference plus per-entity deltas. Follow these rules for the Rust simulation engine.
+
+**Shared master data (read-only)**
+- Never copy the master reference dataset or raw base-sequence buffers into entity structs.
+- Load one immutable master dataset (GRCh38) once at startup, wrapped in an `Arc`, so all entities and worker threads read it without cloning.
+- At startup, compile it into a shared, read-only catalog of about 20,000 baseline node and pathway structs. Each holds default rate constants, reaction kinetics and state-transition rules, so the tick loop never parses raw sequence strings.
+
+**Per-entity state (deltas only)**
+- An entity stores only a sparse collection of local deltas relative to the master catalog: single-point substitutions, insertions and deletions, copy-count multipliers, structural index shifts, and active/inactive flags.
+- Each delta tracks paired allele state explicitly (`0|0`, `0|1`, `1|0`, `1|1`).
+- Anchor deltas to Node IDs and local offsets within the node, never to global sequence indices, so variable-length insertions and deletions do not invalidate later indexing.
+- Support standard VCF parsing to serialize and deserialize entity delta states.
+
+**Tick-time access**
+- Fast path: look up the node ID in the entity's delta map, and if there is no entry, use the shared baseline catalog.
+- Query the raw master sequence only to compute context-dependent stochastic state flips (for example, environmental noise at specific base pairs) or to resolve an unmapped single-point substitution into a functional state on the fly.
+- On division, clone only the compact delta collection and append any new stochastic changes.
+
+**Abstraction**
+- Do not scan non-coding regions linearly. Represent regulatory logic as a sparse rule matrix or lookup graph.
+- Track end-cap (telomere) degradation as simple numeric counters.
+
+**Open points to settle before building**
+- Rate constants and kinetics are not in GRCh38. Decide which published sources supply them.
+- Non-coding abstraction is a deliberate accuracy tradeoff. Anything it cannot represent, such as UV lesions in intergenic DNA, needs an anchor (for example, region nodes).
+- Deltas must iterate in a fixed order (sorted `Vec` or `BTreeMap`, or a hasher with a fixed seed). Rust's default `HashMap` order is random and would break reproducible runs.
+- Cloning deltas on every division may get costly over days. Consider sharing the parent's deltas and storing only new ones per child.
+- VCF is for import and export. Converting node-relative deltas to genome coordinates needs a defined mapping.
 
 ## graphify
 
