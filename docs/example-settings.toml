@@ -1,0 +1,16 @@
+# Example run settings. The values only show the format; they are not recommendations.
+
+# Version of this file format.
+format_version = 1
+
+# Starting point for all random numbers. The same seed and settings give the same results.
+seed = 42
+
+# Simulated length of the run. Must be a whole number of ticks.
+duration_seconds = 3600
+
+# Simulated time covered by one step of the simulation.
+tick_seconds = 60
+
+# How often progress is saved. This does not affect results.
+checkpoint_every_ticks = 10

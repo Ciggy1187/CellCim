@@ -4,7 +4,7 @@ CellCim is an open-source desktop app, written in Rust, for running cell simulat
 
 ## Status
 
-CellCim is in early development. Only the project skeleton exists, and no simulation is implemented yet.
+CellCim is in early development. The engine can read run settings, produce reproducible random numbers, and save and resume a run. No simulation is implemented yet.
 
 ## Scope
 
@@ -17,6 +17,14 @@ You need Rust. The version is pinned in `rust-toolchain.toml`.
 ```sh
 cargo build --workspace
 cargo run -p cellcim-cli -- --help
+```
+
+## Run settings
+
+A run is described by a TOML file, such as [docs/example-settings.toml](docs/example-settings.toml). To check one:
+
+```sh
+cargo run -p cellcim-cli -- check docs/example-settings.toml
 ```
 
 ## Checks

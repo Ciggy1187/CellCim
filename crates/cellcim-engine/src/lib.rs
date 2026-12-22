@@ -1,6 +1,16 @@
 //! Simulation engine for CellCim.
 //!
-//! This crate contains no simulation behaviour yet. It only exposes its version.
+//! This crate contains no simulation behaviour yet. It provides the parts every simulation needs:
+//!
+//! - [`settings`]: the versioned file that describes a run.
+//! - [`rng`]: reproducible random numbers, one independent stream per entity.
+//! - [`run`]: the loop that advances a model, saves its progress and resumes it.
+//! - [`checkpoint`]: the file format that progress is saved in.
+
+pub mod checkpoint;
+pub mod rng;
+pub mod run;
+pub mod settings;
 
 /// Version of the engine, taken from the crate's package metadata.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");

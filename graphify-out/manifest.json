@@ -24,27 +24,27 @@
     "semantic_hash": ""
   },
   "crates/cellcim-cli/src/main.rs": {
-    "mtime": 1797968542.1480517,
-    "seen": 1797968588.2843592,
-    "ast_hash": "89814bacda2e7fb5054b3558c189e193",
+    "mtime": 1797968874.309976,
+    "seen": 1797968903.6654108,
+    "ast_hash": "e2aa19063be7f5a9b61e9a0fb932e387",
     "semantic_hash": ""
   },
   "crates/cellcim-cli/tests/cli.rs": {
-    "mtime": 1797968542.1513925,
-    "seen": 1797968588.2843604,
-    "ast_hash": "51a107fdc0d3429f3f48f1a1e635570d",
+    "mtime": 1797968874.3104482,
+    "seen": 1797968903.6654134,
+    "ast_hash": "8be00995cfdad4885d54598c1d8b3922",
     "semantic_hash": ""
   },
   "crates/cellcim-engine/Cargo.toml": {
-    "mtime": 1797968542.1400518,
-    "seen": 1797968588.2843618,
-    "ast_hash": "0fdfbc51fa6959a56ee8291761a87292",
+    "mtime": 1797968754.5520644,
+    "seen": 1797968903.6654155,
+    "ast_hash": "8efa7c6583b4a31e69c54005eeb34c63",
     "semantic_hash": ""
   },
   "crates/cellcim-engine/src/lib.rs": {
-    "mtime": 1797968542.1479785,
-    "seen": 1797968588.284363,
-    "ast_hash": "8b497b76b8873c723b1da2996e0542f5",
+    "mtime": 1797968874.2638605,
+    "seen": 1797968903.6654205,
+    "ast_hash": "2776eff414bc103170d4fd7b953cfc11",
     "semantic_hash": ""
   },
   ".claude/CLAUDE.md": {
@@ -60,15 +60,45 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797968516.3196697,
-    "seen": 1797968588.2843666,
-    "ast_hash": "6cde13006c30c777a315748900609bd2",
+    "mtime": 1797968874.3108819,
+    "seen": 1797968903.665435,
+    "ast_hash": "74ebceb76ad6b0de46189e4af684cde6",
     "semantic_hash": ""
   },
   "docs/abstractions.md": {
     "mtime": 1797968516.322291,
     "seen": 1797968588.284368,
     "ast_hash": "bf0f9f67862e69a3a6b4f3521a65cb0b",
+    "semantic_hash": ""
+  },
+  "crates/cellcim-engine/src/checkpoint.rs": {
+    "mtime": 1797968874.4320717,
+    "seen": 1797968903.6654181,
+    "ast_hash": "55538a412f88077e6505777447defc77",
+    "semantic_hash": ""
+  },
+  "crates/cellcim-engine/src/rng.rs": {
+    "mtime": 1797968874.4320717,
+    "seen": 1797968903.6654224,
+    "ast_hash": "a0bb2b47d08bdc20fafe30a617714d5a",
+    "semantic_hash": ""
+  },
+  "crates/cellcim-engine/src/run.rs": {
+    "mtime": 1797968874.2704616,
+    "seen": 1797968903.665424,
+    "ast_hash": "0b24e5641af103972292b086d834fed2",
+    "semantic_hash": ""
+  },
+  "crates/cellcim-engine/src/settings.rs": {
+    "mtime": 1797968898.9616067,
+    "seen": 1797968903.665426,
+    "ast_hash": "117aa4bfc03edf02c8ddf79612d5dfbe",
+    "semantic_hash": ""
+  },
+  "crates/cellcim-engine/tests/save_and_resume.rs": {
+    "mtime": 1797968874.4360716,
+    "seen": 1797968903.665428,
+    "ast_hash": "b0d40a97b96d800de6aa006131f1fdf3",
     "semantic_hash": ""
   }
 }
