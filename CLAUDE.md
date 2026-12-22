@@ -92,21 +92,11 @@ Summary: one shared, read-only reference and catalog, plus a small set of local 
 - Abstracting non-coding regions, regulatory logic and telomeres is a deliberate tradeoff against accuracy. Keep a list of every abstraction in the repo, with what it leaves out and how it is checked against published results.
 - Do not add a new abstraction without asking the user first.
 
-## Biology model
+## Biology
 
-Summary (a draft that is expected to change; most points were checked only through search summaries, so treat them as provisional):
-- **Scope:** epidermal keratinocytes in a small cluster with neighbors, on GRCh38, with optional individual variants from VCF. Melanocytes, fibroblasts and immune cells come later.
-- **Cell states:** resting, cycling, differentiating, senescent, apoptotic, cornified. Only basal cells divide. Do not hard-code one stem-cell model, because the hierarchy is debated. Ask the user.
-- **UV damage:** UVB and UVA both form cyclobutane pyrimidine dimers (CPDs) and 6-4 photoproducts at adjacent pyrimidines, and UVA also causes oxidative lesions. Skin shields against UVB much better than UVA.
-- **Repair:** nucleotide excision repair (global genome and transcription-coupled), not photolyase. 6-4 photoproducts are repaired faster than CPDs. Repair-deficient cases (XPA, XPC) keep some repair.
-- **Response:** p53 signaling can arrest the cycle or trigger apoptosis. The role of p21 after UVB is disputed, so make it a sourced parameter.
-- **Main accuracy check:** the UV mutation signature, mostly C>T at dipyrimidine sites including CC>TT.
-- **Telomeres:** keratinocyte senescence can come from a p16-dependent route independent of telomere length, so never use a telomere counter alone.
-- **Tissue:** transit from basal layer to surface takes weeks. Make it adjustable and cite the value used. Track lineage for clone sizes.
-- **Data sources:** check every license before bundling. Do not bundle SABIO-RK data in an Apache 2.0 release without checking its terms.
-- **Out of scope for v1:** hair follicles and glands, immune responses, blood supply, whole-body effects, other radiation types, drugs.
+The simulation biology is still being decided and is kept outside the repo for now. Do not invent biology, constants or mechanisms. Before designing, changing or reviewing simulation behaviour, constants, validation or data sources, ask the user for the current biology notes. Once they are added to the repo, link them here.
 
-The full draft with citations and evidence markers is kept outside the repo for now. Ask the user for it before designing, changing or reviewing simulation behaviour, constants, validation or data sources, and do not invent biology. Once it is added to the repo, link it here. The rules in "Keeping this file current" apply to it too, including asking before changing a science rule.
+v1 scope: human epidermal keratinocytes in a small cluster, exposed to UV.
 
 ## graphify
 
