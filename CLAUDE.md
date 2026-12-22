@@ -17,7 +17,7 @@ CellCim is an open-source desktop app (Apache 2.0) for running cell simulations 
 
 Guiding example: the user sets up a simulated cluster of skin cells, chooses an outside factor such as UV radiation, sets the amount and timeline, and runs the simulation.
 
-The biology of the simulation is in `docs/biology-model.md`. It is a draft checked against published sources, not a final specification. The user may still provide a more detailed DNA specification. Ask before designing details it might cover, and do not invent biology.
+A summary of the simulation biology is in the "Biology model" section below. It is a draft checked against published sources, not a final specification. The user may still provide a more detailed DNA specification. Ask before designing details it might cover, and do not invent biology.
 
 ## Purpose and safety scope
 
@@ -79,19 +79,14 @@ Summary: one shared, read-only reference and catalog, plus a small set of local 
 - Query the raw master sequence only to compute context-dependent stochastic state flips (for example UV lesions at adjacent pyrimidine pairs, or environmental noise at specific base pairs) or to resolve an unmapped single-point substitution into a functional state on the fly.
 
 ### Division and lineage
-- A child shares its parent's deltas read-only (behind an `Arc`) and stores only its own new changes in a small layer of its own. Lookups check the child's layer, then its ancestors, then the catalog.
-- When the chain of shared layers passes a set depth, merge them into one. Choose the depth by measuring, and keep it configurable.
-- Apply new stochastic changes at division to the child's own layer only.
+- A child shares its parent's deltas read-only (behind an `Arc`) and stores only its own new changes in a small layer. Lookups check the child's layer, then its ancestors, then the catalog. Merge layers past a configurable depth, chosen by measuring.
 
 ### Reproducibility
 - Each entity gets its own random number generator with a fixed, documented algorithm. Derive its seed from the run's master seed and the entity's lineage ID, never from thread timing.
 - Parallel work must give the same results regardless of thread count or scheduling. Combine results in a fixed order.
 
 ### File formats
-- The runtime format is node-relative. Standard VCF is for import and export only.
-- The catalog build also produces a mapping table from Node ID and offset to GRCh38 chromosome, position and strand. Use it to convert in both directions. Because region nodes cover the whole genome, every variant can be mapped.
-- VCF cannot hold everything (flags, counters, epigenetic state). Store those in a separate, versioned sidecar file next to the VCF.
-- Checkpoints for resuming long runs use their own versioned binary format, separate from VCF.
+- The runtime format is node-relative. VCF is for import and export only, converted through a mapping table from Node ID and offset to GRCh38 position. State that VCF cannot hold (flags, counters, epigenetic state) goes in a versioned sidecar file. Checkpoints for resuming runs use their own versioned binary format.
 
 ### Abstractions are recorded tradeoffs
 - Abstracting non-coding regions, regulatory logic and telomeres is a deliberate tradeoff against accuracy. Keep a list of every abstraction in the repo, with what it leaves out and how it is checked against published results.
@@ -99,7 +94,19 @@ Summary: one shared, read-only reference and catalog, plus a small set of local 
 
 ## Biology model
 
-The draft biology model is in `docs/biology-model.md`. Read it before designing, changing or reviewing simulation behaviour, constants, validation or data sources. Other work (build, UI, tooling) does not need it. It is part of these project instructions, so the rules in "Keeping this file current" apply to it too, including asking before changing a science rule.
+Summary (a draft that is expected to change; most points were checked only through search summaries, so treat them as provisional):
+- **Scope:** epidermal keratinocytes in a small cluster with neighbors, on GRCh38, with optional individual variants from VCF. Melanocytes, fibroblasts and immune cells come later.
+- **Cell states:** resting, cycling, differentiating, senescent, apoptotic, cornified. Only basal cells divide. Do not hard-code one stem-cell model, because the hierarchy is debated. Ask the user.
+- **UV damage:** UVB and UVA both form cyclobutane pyrimidine dimers (CPDs) and 6-4 photoproducts at adjacent pyrimidines, and UVA also causes oxidative lesions. Skin shields against UVB much better than UVA.
+- **Repair:** nucleotide excision repair (global genome and transcription-coupled), not photolyase. 6-4 photoproducts are repaired faster than CPDs. Repair-deficient cases (XPA, XPC) keep some repair.
+- **Response:** p53 signaling can arrest the cycle or trigger apoptosis. The role of p21 after UVB is disputed, so make it a sourced parameter.
+- **Main accuracy check:** the UV mutation signature, mostly C>T at dipyrimidine sites including CC>TT.
+- **Telomeres:** keratinocyte senescence can come from a p16-dependent route independent of telomere length, so never use a telomere counter alone.
+- **Tissue:** transit from basal layer to surface takes weeks. Make it adjustable and cite the value used. Track lineage for clone sizes.
+- **Data sources:** check every license before bundling. Do not bundle SABIO-RK data in an Apache 2.0 release without checking its terms.
+- **Out of scope for v1:** hair follicles and glands, immune responses, blood supply, whole-body effects, other radiation types, drugs.
+
+The full draft with citations and evidence markers is kept outside the repo for now. Ask the user for it before designing, changing or reviewing simulation behaviour, constants, validation or data sources, and do not invent biology. Once it is added to the repo, link it here. The rules in "Keeping this file current" apply to it too, including asking before changing a science rule.
 
 ## graphify
 
