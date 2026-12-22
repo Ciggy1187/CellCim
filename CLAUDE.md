@@ -17,7 +17,7 @@ CellCim is an open-source desktop app (Apache 2.0) for running cell simulations 
 
 Guiding example: the user sets up a simulated cluster of skin cells, chooses an outside factor such as UV radiation, sets the amount and timeline, and runs the simulation.
 
-A summary of the simulation biology is in the "Biology model" section below. It is a draft checked against published sources, not a final specification. The user may still provide a more detailed DNA specification. Ask before designing details it might cover, and do not invent biology.
+The simulation biology is still being decided; see the "Biology" section below. The user may still provide a more detailed DNA specification. Ask before designing details it might cover, and do not invent biology.
 
 ## Purpose and safety scope
 
@@ -100,7 +100,7 @@ v1 scope: human epidermal keratinocytes in a small cluster, exposed to UV.
 
 ## graphify
 
-This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+This project keeps a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships. If the folder is missing, run `graphify update .` to build it.
 
 Rules:
 - When graphify-out/graph.json exists, use the graph before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. For a precise structural lookup, run a terse `file:line` command — `graphify def NAME`, `graphify callers NAME` / `graphify callees NAME` (add `--depth 3` for callers of callers), `graphify chain FROM TO`, `graphify importers FILE`, `graphify tests NAME`, or `graphify outline FILE`; `callers` already cross-checks with rg, so do not grep again to confirm. Use `graphify query "<question>"` for a broad question about how a feature spans files. Read raw files only for the lines these commands point to. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.

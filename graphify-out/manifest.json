@@ -1,0 +1,74 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1797962019.8661692,
+    "seen": 1797968588.284345,
+    "ast_hash": "0a0ef578e59e2bb38c69f1dcb49a0e1a",
+    "semantic_hash": ""
+  },
+  ".github/workflows/ci.yml": {
+    "mtime": 1797968568.002737,
+    "seen": 1797968588.2843525,
+    "ast_hash": "d52f2bc2d8ad6191c205a45ac03d366f",
+    "semantic_hash": ""
+  },
+  "Cargo.toml": {
+    "mtime": 1797968542.1379414,
+    "seen": 1797968588.2843559,
+    "ast_hash": "83946604f1afbd5e690f337082ff19a3",
+    "semantic_hash": ""
+  },
+  "crates/cellcim-cli/Cargo.toml": {
+    "mtime": 1797968542.1440518,
+    "seen": 1797968588.2843578,
+    "ast_hash": "d448e549ae6c6387f3e5bda115f1f588",
+    "semantic_hash": ""
+  },
+  "crates/cellcim-cli/src/main.rs": {
+    "mtime": 1797968542.1480517,
+    "seen": 1797968588.2843592,
+    "ast_hash": "89814bacda2e7fb5054b3558c189e193",
+    "semantic_hash": ""
+  },
+  "crates/cellcim-cli/tests/cli.rs": {
+    "mtime": 1797968542.1513925,
+    "seen": 1797968588.2843604,
+    "ast_hash": "51a107fdc0d3429f3f48f1a1e635570d",
+    "semantic_hash": ""
+  },
+  "crates/cellcim-engine/Cargo.toml": {
+    "mtime": 1797968542.1400518,
+    "seen": 1797968588.2843618,
+    "ast_hash": "0fdfbc51fa6959a56ee8291761a87292",
+    "semantic_hash": ""
+  },
+  "crates/cellcim-engine/src/lib.rs": {
+    "mtime": 1797968542.1479785,
+    "seen": 1797968588.284363,
+    "ast_hash": "8b497b76b8873c723b1da2996e0542f5",
+    "semantic_hash": ""
+  },
+  ".claude/CLAUDE.md": {
+    "mtime": 1797962019.8656418,
+    "seen": 1797968588.2843642,
+    "ast_hash": "9b31786b637be3c13978bec4c2330752",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1797968516.3114414,
+    "seen": 1797968588.2843657,
+    "ast_hash": "91479403459e03dbd95326bad6c6147c",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797968516.3196697,
+    "seen": 1797968588.2843666,
+    "ast_hash": "6cde13006c30c777a315748900609bd2",
+    "semantic_hash": ""
+  },
+  "docs/abstractions.md": {
+    "mtime": 1797968516.322291,
+    "seen": 1797968588.284368,
+    "ast_hash": "bf0f9f67862e69a3a6b4f3521a65cb0b",
+    "semantic_hash": ""
+  }
+}
