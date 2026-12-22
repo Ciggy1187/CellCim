@@ -1,3 +1,73 @@
+# CellCim
+
+Include the "About", "Priorities", "Rules" and "Sequence Data & Entity State Architecture" sections in every subagent prompt.
+
+## About
+
+CellCim is an open-source desktop app (Apache 2.0) for running cell simulations based on simulated versions of real DNA sequences. It is written in Rust.
+
+Guiding example: the user sets up a simulated cluster of skin cells, chooses an outside factor such as UV radiation, sets the amount and timeline, and runs the simulation.
+
+The detailed specification for how DNA is modelled has not been provided yet. Ask for it before designing that part, and do not invent it.
+
+## Priorities
+
+1. Accuracy and realism. A run that takes 3 days and is very accurate is better than a 12-minute run that is less accurate. Do not trade accuracy for speed without asking.
+2. Accessibility: simulations must be able to run on an ordinary personal computer, such as a Mac.
+
+## Rules
+
+- Base biological behaviour and constants on published sources, and cite the source next to the code. Say so when something is an assumption or a simplification.
+- A run can last days, so it must save its progress and be able to resume.
+- The same inputs and random seed should reproduce the same results.
+- New code needs tests. For simulation code, compare against known biological results where they exist.
+- Before committing Rust changes, run `cargo fmt`, `cargo clippy --all-targets -- -D warnings` and `cargo test`.
+
+## Sequence Data & Entity State Architecture
+
+Summary: one shared, read-only reference and catalog, plus a small set of local changes (deltas) per entity. Follow these rules for the Rust simulation engine.
+
+### Shared master data (read-only)
+- Never copy the master reference dataset or raw base-sequence buffers into entity structs.
+- Load one immutable master dataset (GRCh38) once at startup, wrapped in an `Arc`. Pack the sequence compactly (2 bits per base, with a mask for N and other ambiguous bases) and prefer memory mapping, so it fits comfortably on a personal computer. Do not commit the genome to the repo: download it, verify its checksum, and record its version.
+- At startup, compile it into a shared, read-only catalog of baseline node and pathway structs (about 20,000 gene and pathway nodes, plus region nodes, see below). Each holds default rate constants, reaction kinetics and state-transition rules, so the tick loop never parses raw sequence strings.
+- GRCh38 contains sequence only. Gene models, kinetics and rate constants come from other published sources (for example gene annotation, curated pathway and kinetics databases, and tissue expression data). Pick sources per pathway, check their licenses, and record each one.
+- Every constant in the catalog carries a provenance record (source, version, value, units). If a value is missing, mark it explicitly as unparameterized and surface it in the output. Never fill in a silent default.
+
+### Nodes cover the whole genome
+- Every position in the genome belongs to exactly one node. Gene and pathway nodes cover the ~20,000 modelled genes. Region nodes tile everything else (introns, intergenic DNA, regulatory elements) so that damage and variants outside genes always have an anchor.
+- Do not scan non-coding regions linearly. Represent regulatory logic as a sparse rule matrix or lookup graph between nodes.
+- Track end-cap (telomere) degradation as simple numeric counters.
+
+### Per-entity state (deltas only)
+- An entity stores only a sparse collection of local deltas relative to the master catalog: single-point substitutions, insertions and deletions, copy-count multipliers, structural index shifts, active/inactive flags, and epigenetic state (for example methylation level and chromatin accessibility per node). Epigenetic state may be unused in early versions, but keep its place in the data model.
+- Each delta tracks paired allele state explicitly (`0|0`, `0|1`, `1|0`, `1|1`).
+- Anchor deltas to a Node ID and a local offset within that node, never to global sequence indices, so variable-length insertions and deletions do not invalidate later indexing.
+- Keep deltas in a fixed order: a sorted `Vec` or a `BTreeMap` keyed by (Node ID, offset). Never iterate Rust's default `HashMap` in simulation code, because its order is random.
+
+### Tick-time access
+- Fast path: look up the node ID in the entity's deltas. If there is no entry, use the shared baseline catalog.
+- Query the raw master sequence only to compute context-dependent stochastic state flips (for example UV lesions at adjacent pyrimidine pairs, or environmental noise at specific base pairs) or to resolve an unmapped single-point substitution into a functional state on the fly.
+
+### Division and lineage
+- A child shares its parent's deltas read-only (behind an `Arc`) and stores only its own new changes in a small layer of its own. Lookups check the child's layer, then its ancestors, then the catalog.
+- When the chain of shared layers passes a set depth, merge them into one. Choose the depth by measuring, and keep it configurable.
+- Apply new stochastic changes at division to the child's own layer only.
+
+### Reproducibility
+- Each entity gets its own random number generator with a fixed, documented algorithm. Derive its seed from the run's master seed and the entity's lineage ID, never from thread timing.
+- Parallel work must give the same results regardless of thread count or scheduling. Combine results in a fixed order.
+
+### File formats
+- The runtime format is node-relative. Standard VCF is for import and export only.
+- The catalog build also produces a mapping table from Node ID and offset to GRCh38 chromosome, position and strand. Use it to convert in both directions. Because region nodes cover the whole genome, every variant can be mapped.
+- VCF cannot hold everything (flags, counters, epigenetic state). Store those in a separate, versioned sidecar file next to the VCF.
+- Checkpoints for resuming long runs use their own versioned binary format, separate from VCF.
+
+### Abstractions are recorded tradeoffs
+- Abstracting non-coding regions, regulatory logic and telomeres is a deliberate tradeoff against accuracy. Keep a list of every abstraction in the repo, with what it leaves out and how it is checked against published results.
+- Do not add a new abstraction without asking the user first.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
