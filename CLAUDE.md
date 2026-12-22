@@ -17,7 +17,7 @@ CellCim is an open-source desktop app (Apache 2.0) for running cell simulations 
 
 Guiding example: the user sets up a simulated cluster of skin cells, chooses an outside factor such as UV radiation, sets the amount and timeline, and runs the simulation.
 
-The biology of the simulation is in `docs/biology-model.md`. It is a draft checked against published sources, not a final specification. The user may still provide a more detailed DNA specification. Ask before designing details it might cover, and do not invent biology.
+A summary of the simulation biology is in the "Biology model" section below. It is a draft checked against published sources, not a final specification. The user may still provide a more detailed DNA specification. Ask before designing details it might cover, and do not invent biology.
 
 ## Purpose and safety scope
 
