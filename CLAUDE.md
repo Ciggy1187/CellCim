@@ -1,3 +1,28 @@
+# CellCim
+
+Include the "About", "Priorities" and "Rules" sections in every subagent prompt.
+
+## About
+
+CellCim is an open-source desktop app (Apache 2.0) for running cell simulations based on simulated versions of real DNA sequences. It is written in Rust.
+
+Guiding example: the user sets up a simulated cluster of skin cells, chooses an outside factor such as UV radiation, sets the amount and timeline, and runs the simulation.
+
+The detailed specification for how DNA is modelled has not been provided yet. Ask for it before designing that part, and do not invent it.
+
+## Priorities
+
+1. Accuracy and realism. A run that takes 3 days and is very accurate is better than a 12-minute run that is less accurate. Do not trade accuracy for speed without asking.
+2. Accessibility: simulations must be able to run on an ordinary personal computer, such as a Mac.
+
+## Rules
+
+- Base biological behaviour and constants on published sources, and cite the source next to the code. Say so when something is an assumption or a simplification.
+- A run can last days, so it must save its progress and be able to resume.
+- The same inputs and random seed should reproduce the same results.
+- New code needs tests. For simulation code, compare against known biological results where they exist.
+- Before committing Rust changes, run `cargo fmt`, `cargo clippy --all-targets -- -D warnings` and `cargo test`.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
