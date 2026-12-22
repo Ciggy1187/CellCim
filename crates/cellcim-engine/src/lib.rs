@@ -6,14 +6,26 @@
 //! - [`rng`]: reproducible random numbers, one independent stream per entity.
 //! - [`run`]: the loop that advances a model, saves its progress and resumes it.
 //! - [`checkpoint`]: the file format that progress is saved in.
+//! - [`constants`]: constants with a record of where each one came from.
 
 pub mod checkpoint;
+pub mod constants;
 pub mod rng;
 pub mod run;
 pub mod settings;
 
 /// Version of the engine, taken from the crate's package metadata.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+
+/// Reads only the `format_version` of a TOML file. Checking it before anything else gives a file
+/// from a newer version a message about its version, not about a field this version does not know.
+fn toml_format_version(text: &str) -> Result<i64, toml::de::Error> {
+    #[derive(serde::Deserialize)]
+    struct VersionOnly {
+        format_version: i64,
+    }
+    toml::from_str(text).map(|VersionOnly { format_version }| format_version)
+}
 
 #[cfg(test)]
 mod tests {

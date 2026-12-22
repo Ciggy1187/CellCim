@@ -4,7 +4,7 @@ CellCim is an open-source desktop app, written in Rust, for running cell simulat
 
 ## Status
 
-CellCim is in early development. The engine can read run settings, produce reproducible random numbers, and save and resume a run. No simulation is implemented yet.
+CellCim is in early development. The engine can read run settings, produce reproducible random numbers, save and resume a run, and track where each constant came from. No simulation is implemented yet.
 
 ## Scope
 
@@ -25,6 +25,14 @@ A run is described by a TOML file, such as [docs/example-settings.toml](docs/exa
 
 ```sh
 cargo run -p cellcim-cli -- check docs/example-settings.toml
+```
+
+## Constants
+
+Every constant is recorded in a TOML file with its unit and its source, or is marked as assumed or unparameterized. The format is described in `crates/cellcim-engine/src/constants.rs`. No constants have been added yet. To check a file and list its missing, assumed and unchecked values:
+
+```sh
+cargo run -p cellcim-cli -- constants <FILE>
 ```
 
 ## Checks

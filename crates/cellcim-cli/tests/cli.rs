@@ -26,6 +26,16 @@ fn assert_usage_error(output: &Output, argument: &str) {
     );
 }
 
+fn assert_rejects_unusable_files(command: &str) {
+    // This crate's manifest is valid TOML but not an input file.
+    for file in ["no-such-file.toml", "Cargo.toml"] {
+        let output = run(&[command, file]);
+        assert_eq!(output.status.code(), Some(1));
+        assert!(output.stdout.is_empty());
+        assert!(output.stderr.starts_with(b"error: "));
+    }
+}
+
 #[test]
 fn version_flags_print_version() {
     for flag in ["--version", "-V"] {
@@ -66,20 +76,28 @@ fn check_describes_the_example_settings() {
 
 #[test]
 fn check_reports_unusable_settings() {
-    // This crate's manifest is valid TOML but not a settings file.
-    for file in ["no-such-file.toml", "Cargo.toml"] {
-        let output = run(&["check", file]);
-        assert_eq!(output.status.code(), Some(1));
-        assert!(output.stdout.is_empty());
-        assert!(output.stderr.starts_with(b"error: "));
-    }
+    assert_rejects_unusable_files("check");
 }
 
 #[test]
-fn check_without_a_file_is_a_usage_error() {
-    let output = run(&["check"]);
-    assert_eq!(output.status.code(), Some(2));
-    assert!(output.stderr.starts_with(b"error: 'check' needs"));
+fn constants_reports_an_empty_catalog() {
+    let stdout = assert_success(&run(&["constants", "tests/empty-constants.toml"]));
+    assert!(stdout.starts_with("Constants: 0\n"));
+}
+
+#[test]
+fn constants_reports_unusable_files() {
+    assert_rejects_unusable_files("constants");
+}
+
+#[test]
+fn commands_without_a_file_are_usage_errors() {
+    for command in ["check", "constants"] {
+        let output = run(&[command]);
+        assert_eq!(output.status.code(), Some(2));
+        let expected = format!("error: '{command}' needs a file");
+        assert!(output.stderr.starts_with(expected.as_bytes()));
+    }
 }
 
 #[cfg(unix)]

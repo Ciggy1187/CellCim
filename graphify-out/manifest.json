@@ -24,15 +24,15 @@
     "semantic_hash": ""
   },
   "crates/cellcim-cli/src/main.rs": {
-    "mtime": 1797968874.309976,
-    "seen": 1797968903.6654108,
-    "ast_hash": "e2aa19063be7f5a9b61e9a0fb932e387",
+    "mtime": 1797969029.6200807,
+    "seen": 1797969044.6791492,
+    "ast_hash": "86999f888f1c15e033eb7b0bb1c9e5c2",
     "semantic_hash": ""
   },
   "crates/cellcim-cli/tests/cli.rs": {
-    "mtime": 1797968874.3104482,
-    "seen": 1797968903.6654134,
-    "ast_hash": "8be00995cfdad4885d54598c1d8b3922",
+    "mtime": 1797969029.47722,
+    "seen": 1797969044.6791518,
+    "ast_hash": "974995c4357dfda8eb3a7d9acc72872a",
     "semantic_hash": ""
   },
   "crates/cellcim-engine/Cargo.toml": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "crates/cellcim-engine/src/lib.rs": {
-    "mtime": 1797968874.2638605,
-    "seen": 1797968903.6654205,
-    "ast_hash": "2776eff414bc103170d4fd7b953cfc11",
+    "mtime": 1797969029.4759495,
+    "seen": 1797969044.679163,
+    "ast_hash": "41fc4085afb42ac909b678b94799becc",
     "semantic_hash": ""
   },
   ".claude/CLAUDE.md": {
@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797968874.3108819,
-    "seen": 1797968903.665435,
-    "ast_hash": "74ebceb76ad6b0de46189e4af684cde6",
+    "mtime": 1797969029.4774523,
+    "seen": 1797969044.6791832,
+    "ast_hash": "0af2d9e68c38ae6bd9f9705ebde20c2a",
     "semantic_hash": ""
   },
   "docs/abstractions.md": {
@@ -90,15 +90,21 @@
     "semantic_hash": ""
   },
   "crates/cellcim-engine/src/settings.rs": {
-    "mtime": 1797968898.9616067,
-    "seen": 1797968903.665426,
-    "ast_hash": "117aa4bfc03edf02c8ddf79612d5dfbe",
+    "mtime": 1797969029.4765472,
+    "seen": 1797969044.6791742,
+    "ast_hash": "7a4fa7be6a51e2cd6f31d18dbf1a8c79",
     "semantic_hash": ""
   },
   "crates/cellcim-engine/tests/save_and_resume.rs": {
     "mtime": 1797968874.4360716,
     "seen": 1797968903.665428,
     "ast_hash": "b0d40a97b96d800de6aa006131f1fdf3",
+    "semantic_hash": ""
+  },
+  "crates/cellcim-engine/src/constants.rs": {
+    "mtime": 1797969029.6320808,
+    "seen": 1797969044.67916,
+    "ast_hash": "150b32a5d7b8b01187616a8bb7614db8",
     "semantic_hash": ""
   }
 }

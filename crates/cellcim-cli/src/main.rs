@@ -5,18 +5,21 @@ use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+use cellcim_engine::constants::Constants;
 use cellcim_engine::settings::{RunSettings, SettingsError};
 
 const HELP: &str = "\
 CellCim: cell simulations based on simulated versions of real DNA sequences
 
-Simulation is not implemented yet. This program can only check run settings.
+Simulation is not implemented yet. This program can only check input files.
 
 Usage: cellcim [OPTION]
        cellcim check <FILE>
+       cellcim constants <FILE>
 
 Commands:
-  check <FILE>   Check a run settings file and print what it describes
+  check <FILE>      Check a run settings file and print what it describes
+  constants <FILE>  Check a constants file and list values that are missing or unchecked
 
 Options:
   -h, --help     Print this help
@@ -31,20 +34,21 @@ enum Command {
     Help,
     Version,
     Check(PathBuf),
+    Constants(PathBuf),
 }
 
 /// Why the arguments were not accepted.
 #[derive(Debug, PartialEq, Eq)]
 enum UsageError {
     Unexpected(OsString),
-    MissingFile,
+    MissingFile(&'static str),
 }
 
 impl std::fmt::Display for UsageError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Unexpected(arg) => write!(f, "unexpected argument '{}'", arg.to_string_lossy()),
-            Self::MissingFile => write!(f, "'check' needs a settings file"),
+            Self::MissingFile(command) => write!(f, "'{command}' needs a file"),
         }
     }
 }
@@ -58,7 +62,14 @@ fn parse(args: impl IntoIterator<Item = OsString>) -> Result<Command, UsageError
     let command = match first.to_str() {
         Some("-h" | "--help") => Command::Help,
         Some("-V" | "--version") => Command::Version,
-        Some("check") => Command::Check(args.next().ok_or(UsageError::MissingFile)?.into()),
+        Some("check") => {
+            Command::Check(args.next().ok_or(UsageError::MissingFile("check"))?.into())
+        }
+        Some("constants") => Command::Constants(
+            args.next()
+                .ok_or(UsageError::MissingFile("constants"))?
+                .into(),
+        ),
         _ => return Err(UsageError::Unexpected(first)),
     };
     match args.next() {
@@ -82,6 +93,12 @@ fn check(path: &Path) -> Result<String, SettingsError> {
     ))
 }
 
+fn failure(error: &dyn std::error::Error) -> ExitCode {
+    // Nothing useful can be done if stderr is closed; the exit code still reports it.
+    let _ = writeln!(io::stderr(), "error: {error}");
+    ExitCode::FAILURE
+}
+
 fn main() -> ExitCode {
     // `args_os` rather than `args`, which panics on arguments that are not valid Unicode.
     let output = match parse(std::env::args_os().skip(1)) {
@@ -89,11 +106,11 @@ fn main() -> ExitCode {
         Ok(Command::Version) => format!("cellcim {}\n", cellcim_engine::VERSION),
         Ok(Command::Check(path)) => match check(&path) {
             Ok(summary) => summary,
-            Err(error) => {
-                // Nothing useful can be done if stderr is closed; the exit code still reports it.
-                let _ = writeln!(io::stderr(), "error: {error}");
-                return ExitCode::FAILURE;
-            }
+            Err(error) => return failure(&error),
+        },
+        Ok(Command::Constants(path)) => match Constants::load(&path) {
+            Ok(constants) => constants.report().to_string(),
+            Err(error) => return failure(&error),
         },
         Err(error) => {
             let _ = writeln!(

@@ -109,13 +109,7 @@ impl RunSettings {
 
     /// Reads settings from TOML text.
     pub fn from_toml(text: &str) -> Result<Self, SettingsError> {
-        // Check the version first, so a file from a newer version gets a message about its
-        // version rather than about a field this version does not know.
-        #[derive(Deserialize)]
-        struct VersionOnly {
-            format_version: i64,
-        }
-        let VersionOnly { format_version } = toml::from_str(text)?;
+        let format_version = crate::toml_format_version(text)?;
         if format_version != i64::from(FORMAT_VERSION) {
             return Err(InvalidSettings::UnsupportedVersion(format_version).into());
         }
