@@ -106,7 +106,7 @@ Summary (a draft that is expected to change; most points were checked only throu
 - **Data sources:** check every license before bundling. Do not bundle SABIO-RK data in an Apache 2.0 release without checking its terms.
 - **Out of scope for v1:** hair follicles and glands, immune responses, blood supply, whole-body effects, other radiation types, drugs.
 
-The full draft with citations and evidence markers is in `docs/biology-model.md`. Read it before designing, changing or reviewing simulation behaviour, constants, validation or data sources. It is part of these project instructions, so the rules in "Keeping this file current" apply to it too, including asking before changing a science rule.
+The full draft with citations and evidence markers is kept outside the repo for now. Ask the user for it before designing, changing or reviewing simulation behaviour, constants, validation or data sources, and do not invent biology. Once it is added to the repo, link it here. The rules in "Keeping this file current" apply to it too, including asking before changing a science rule.
 
 ## graphify
 
