@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+repository = "https://github.com/Ciggy1187/CellCim"
+publish = false
+
+[workspace.dependencies]
+cellcim-engine = { path = "crates/cellcim-engine" }
+
+[workspace.lints.rust]
+# "deny" rather than "forbid": memory mapping may later need a reviewed local exception.
+unsafe_code = "deny"
